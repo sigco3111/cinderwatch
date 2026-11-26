@@ -127,8 +127,15 @@ const PX = (() => {
   for (const ch in SRC) glyphs.set(ch, parse(SRC[ch]));
   const UNKNOWN = parse(UNKNOWN_SRC);
 
+  const mc = document.createElement('canvas').getContext('2d');
+  const HFONT = '"Galmuri11","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
+  const hasKr = str => { for (const ch of str) if (!glyphs.has(ch)) return true; return false; };
+  const krFont = px => '400 ' + px + 'px ' + HFONT;
+  const krW = str => { mc.font = krFont(18); return mc.measureText(str).width / 2; };
+
   function measure(str) {
     str = String(str);
+    if (hasKr(str)) return Math.ceil(krW(str));
     let w = 0, n = 0;
     for (const ch of str) { w += (glyphs.get(ch) || UNKNOWN).w + GAP; n++; }
     return n ? w - GAP : 0;
@@ -179,11 +186,30 @@ const PX = (() => {
 
   const NOOPT = {};
 
+  function krText(ctx, str, x, y, s, color, op) {
+    const px = 9 * s, wpx = krW(str) * s;
+    let dx = x;
+    if (op.align === 'c') dx = x - wpx / 2; else if (op.align === 'r') dx = x - wpx;
+    const a = op.alpha === undefined ? 1 : op.alpha;
+    if (a <= 0) return wpx;
+    dx = Math.round(dx); const dy = Math.round(y);
+    ctx.font = krFont(px); ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    const ga = ctx.globalAlpha;
+    if (a < 1) ctx.globalAlpha = ga * a;
+    if (op.shadow) { ctx.fillStyle = op.shadow; ctx.fillText(str, dx + s, dy + s); }
+    if (op.outline) { ctx.fillStyle = op.outline; for (const d of DIRS) ctx.fillText(str, dx + d[0] * s * .7, dy + d[1] * s * .7); }
+    ctx.fillStyle = color;
+    ctx.fillText(str, dx, dy);
+    if (a < 1) ctx.globalAlpha = ga;
+    return wpx;
+  }
+
   function text(ctx, str, x, y, s, color, opts) {
     str = String(str);
     if (!str.length) return 0;
     s = Math.max(1, Math.round(s || 1));
     const op = opts || NOOPT;
+    if (hasKr(str)) return krText(ctx, str, x, y, s, color || '#ffffff', op);
     const e = run(str, color || '#ffffff', op.shadow || '', op.outline || '');
     const wpx = e.w * s;
     let dx = x;

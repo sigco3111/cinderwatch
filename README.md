@@ -1,149 +1,79 @@
-# Cinderwatch
+# 신더워치 (Cinderwatch) — 한국어판
 
-A self-playing 3D isometric tower defense in a single HTML file.
+단일 HTML 파일로 만든 **자동 진행 3D 아이소메트릭 타워 디펜스**입니다. 폐허가 된 성의 거대한 봉화를 몰려오는 몬스터 행렬로부터 지키는 게임으로, 페이지를 여는 순간부터 AI 지휘관이 알아서 플레이하고, 언제든 클릭 한 번으로 직접 지휘권을 인수할 수 있습니다.
 
-A handful of firelit towers hold the great beacon of a ruined keep against endless columns of monsters, across five lands from a dark mountain pass to a snowfield, a bog, a lava scar and a desert at dusk. An AI commander plays from the moment the page loads, and you can take over at any time.
+- 원작: [kevintngo/cinderwatch](https://github.com/kevintngo/cinderwatch) (MIT 라이선스)
+- **플레이**: [sigco3111.github.io/cinderwatch](https://sigco3111.github.io/cinderwatch/)
+- 영어 원문 README: [README.en.md](README.en.md)
 
-**[Play it in your browser](https://kevintngo.github.io/cinderwatch/)** · [Watch 20 seconds of gameplay](https://kevintngo.github.io/cinderwatch/media/gameplay-20s.mp4)
+![한국어판 시작 화면 — 황혼의 메사](media/screenshot-ko-intro.png)
 
-![A bone giant falls apart between the towers](media/screenshot.jpg)
+![한국어판 진행 화면 — 웨이브 배너와 HUD](media/screenshot-ko-wave.png)
 
-## What is in it
+## 게임 소개
 
-- **Four towers, three levels each**, raised piece by piece inside scaffolding: archer tower, bombard, storm spire and guard post.
-- **Twenty kinds of monster**, each with its own model and trick. Skeletons, giant rats, slimes that split, shield-bearing knights and bats are joined by:
-  - ghouls that run faster as they are hurt, dire wolves, and cave spiders and scarabs that slip past the guards
-  - sappers whose powder keg blows up friend and foe, and wraiths that arrows and swords pass through while they fade
-  - war drummers that speed up everything near them, and necromancers that raise more skeletons
-  - bog toads, mummies that burst into scarabs, and brood mothers that burst into spiders
-  - trolls that heal, stone golems that shrug off arrows, and gargoyles and glowing wisps in the air
-- **A boss on every fifth wave, one per land**: the Bone Giant, the Frost Jotun that freezes towers, the Brood Queen, the Magma Colossus and the Buried King, with the Ogre waiting on a second visit to Ashen Pass. Each land also favors its own monsters, and tints some of them to match.
-- **Battlefields that rebuild themselves.** After each boss the slab crumbles away and a new one, with a different road, assembles out of the dark.
-- **Five lands.** Each new battlefield is in the next one: Ashen Pass, Frostfall (snow, a frozen stream and falling snow), Mirefen (bog pools, willows, glowing mushrooms and fireflies), Emberscar (a lava river, charred trees and ash) and Duskmesa (dunes, palms and an oasis). A page opened without a seed starts in a random one.
-- **Light as the main character.** A flickering beacon, a brazier on every tower, flaming arrows, cannon flashes and chain lightning, with moving shadows.
-- **A miniature look.** The scene is drawn at about half resolution, then given an ordered dither, a depth-aware tilt-shift blur, a vignette and film grain.
-- **No asset files.** Every model, texture and sound is generated in code.
-- **Small comforts.** The first time each monster appears, a line says what it does. Tower menus show what the next level brings. The wave plate shows the gold for calling a wave early. Your best wave and your mute setting are remembered.
+어둠 속 산길 '잿빛 고개'에서 시작해 '서리설원', '진창 늪지', '잔불 흉터', '황혼의 메사'까지 다섯 지역을 배경으로 전투가 이어집니다. 보스를 쓰러뜨릴 때마다 전장이 무너져 내리고, 새로운 길을 가진 전장이 어둠 속에서 다시 조립됩니다.
 
-![Frostfall, Mirefen, Emberscar and Duskmesa](media/biomes.jpg)
+- **타워 4종, 각 3단계**: 궁수 탑, 대포 탑, 폭풍 첨탑, 경비 초소. 비계 안에서 부품이 하나씩 쌓이며 지어집니다.
+- **몬스터 26종**: 해골, 거대 쥐, 갈라지는 슬라임, 방패 기사, 박쥐부터 다칠수록 빨라지는 구울, 아군까지 날려버리는 공병, 희미해지며 공격을 피하는 망령, 주변을 가속하는 전쟁 북잡이, 해골을 일으키는 강령술사, 회복하는 트롤, 화살을 튕기는 골렘까지. 처음 등장하는 몬스터는 특성을 알려주는 설명이 뜹니다.
+- **지역마다 보스**: 해골 거인, 탑을 얼리는 서리 요툰, 거미 여왕, 용암 거신, 파묻힌 왕. 잿빛 고개를 다시 방문하면 오우거가 기다립니다.
+- **빛이 주인공인 연출**: 깜빡이는 봉화, 탑마다 놓인 화로, 화염 화살, 포구 섬광, 연쇄 번개와 움직이는 그림자.
+- **미니어처 같은 화면**: 절반 해상도로 그린 뒤 ordered dither, 심도 인식 틸트시프트 블러, 비네트, 필름 그레인을 입힙니다.
+- **에셋 파일 없음**: 모델, 텍스처, 사운드 전부 코드로 생성됩니다.
+- **작은 배려**: 타워 메뉴에서 다음 단계 성장을 미리 보여주고, 웨이브 판에서 조기 소환 보상 골드를 표시합니다. 최고 웨이브 기록과 음소거 설정은 저장됩니다.
 
-![The battlefield breaking apart](media/crumble.jpg)
+## 조작법
 
-## Controls
+아무 입력 없이도 진행됩니다. 첫 명령을 내리는 순간 지휘권을 인수하며, AI 지휘관은 다시 맡길 때까지 개입하지 않습니다.
 
-The game needs no input. Your first command puts you in charge, and the AI commander stays out until you hand the battle back.
-
-| Input | Action |
+| 입력 | 동작 |
 | --- | --- |
-| Hover a pad or tower | Highlight it and show its range |
-| Click or tap an empty pad | Open the build menu |
-| Click or tap a tower | Upgrade or sell |
-| `1` to `4` | Pick a tower kind |
-| `U` | Upgrade the hovered or selected tower |
-| `X` | Sell the selected tower (press twice, or click Sell twice, to confirm) |
-| `Space` | Call the next wave early |
-| `C`, or click the commander plate | Hand command back to the AI, or take it |
-| `M` | Mute (remembered for next time) |
-| `P` | Pause; you can still look around and build |
-| `Tab` | Game speed: 1x, 2x, 3x |
-| Mouse wheel or trackpad pinch | Zoom toward the pointer |
-| `+` and `-`, or the buttons in the corner | Zoom in and out |
-| Drag the ground, arrow keys or `W` `A` `S` `D` | Move the view |
-| Double-click the ground | Zoom in there; again to zoom back out |
-| `F`, `0`, or the Follow the fight button | Hand the view back to the camera |
-| `Esc` | Close the menu |
-| Gamepad | Stick or D-pad selects a pad, A opens and confirms, B closes, X upgrades, Y calls the next wave |
+| 패드·타워에 마우스 오버 | 강조 표시, 사거리 표시 |
+| 빈 패드 클릭/탭 | 건설 메뉴 열기 |
+| 타워 클릭/탭 | 업그레이드 또는 판매 |
+| `1`~`4` | 타워 종류 선택 |
+| `U` | 선택/호버 중인 타워 업그레이드 |
+| `X` | 선택한 타워 판매 (두 번 눌러 확인) |
+| `Space` | 다음 웨이브 조기 소환 |
+| `C` 또는 지휘관 판 클릭 | AI 지휘관에게 맡기기/인수 |
+| `M` | 음소거 (저장됨) |
+| `P` | 일시정지 (둘러보기·건설 가능) |
+| `Tab` | 게임 속도 1x / 2x / 3x |
+| 마우스 휠·트랙패드 핀치 | 포인터 방향 확대 |
+| `+` / `-` 또는 화면 버튼 | 확대·축소 |
+| 드래그, 방향키, `W` `A` `S` `D` | 시점 이동 |
+| 지면 더블클릭 | 해당 지점 확대/원복 |
+| `F`, `0` 또는 '전투 따라가기' | 카메라 자동 추적 |
+| `Esc` | 메뉴 닫기 |
+| 게임패드 | 스틱/D패드 패드 선택, A 확인, B 닫기, X 업그레이드, Y 웨이브 소환 |
 
-Browsers keep audio off until a gesture, so the first click, tap or key press turns the sound on.
+브라우저 정책상 첫 클릭/탭/키 입력 전까지 소리가 꺼져 있습니다.
 
-### On a phone or tablet
+## 한국어판 정보
 
-The game plays in portrait and in landscape, and follows the screen when it turns.
+- 타워·몬스터·지역 이름과 설명, HUD, 배너, 메뉴, 도움말 등 게임 내 표시 문자열 전체를 한국어로 번역했습니다.
+- 게임의 픽셀 폰트는 ASCII 전용이라, 한글 문자열은 한글 픽셀 폰트 **Galmuri11**(OFL-1.1, [galmuri.quiple.dev](https://galmuri.quiple.dev))로 렌더링하도록 폴백 렌더러를 추가했습니다. 폰트가 없는 환경에서는 시스템 한글 폰트로 표시됩니다.
+- 내부 키·ID·저장 데이터 형식은 원본과 동일하게 유지했습니다. `#biome=Frostfall` 같은 원본 지역명 해시 파라미터도 그대로 동작합니다.
+- 게임 엔진·로직·사운드는 원본 그대로입니다.
 
-| Touch | Action |
-| --- | --- |
-| Tap an empty pad | Open the build menu |
-| Tap a tower in the menu | Show what it does and its range; tap it again to build |
-| Tap a built tower | Upgrade, or sell (sell asks for a second tap) |
-| Tap the wave plate | Call the next wave early |
-| Tap the commander plate | Hand command back to the AI, or take it |
-| Drag | Move the view |
-| Pinch, or the + and - buttons | Zoom, out to the whole battlefield |
-| Double-tap the ground | Zoom in there; again to zoom back out |
-| Follow the fight | Hand the view back to the camera |
-| The buttons along the bottom | Pause, game speed, sound, zoom and, where the browser allows it, full screen |
+## 실행과 빌드
 
-The layout keeps clear of notches and home indicators, buttons are sized for fingers, the screen is asked to stay awake while the game is open, and sound stops when the page is in the background. Added to the home screen, it opens full screen.
+정적 파일이라 `index.html` 하나로 바로 실행되며, 별도 서버나 설치가 필요 없습니다.
 
-The browser's own double-tap and pinch zoom are turned off on the page, so the view can never get stuck zoomed in; zooming is done by the game, and every way in has a way back out.
+- `index.html`은 빌드 결과물입니다. 원본 소스는 `src/`에 있고, `python3 tools/build.py`로 `src/shell.html` + `src/*.js` + `vendor/three.module.min.js`를 하나의 HTML로 합칩니다.
+- 개발용 해시 파라미터: `#biome=<0~4 또는 영어 지역명>`, `#seed=<숫자>`, `#ff=<초>`(빨리감기), `#fps`(성능 표시) 등.
 
-Touch was tested with Chrome's phone emulation, not on real phones. Gamepad input has not been tested on real hardware.
+## 기술 스택
 
-## Run it
+- **three.js**(vendor에 번들) 기반 WebGL 2 렌더링, 커스텀 셰이더(물·용암·날씨·화염)
+- 모든 지형·모델·애니메이션은 절차적 생성(리깅된 코드 모델)
+- Web Audio API 합성 사운드(에셋 없음)
+- 2D 캔버스 HUD + 커스텀 5x9 픽셀 폰트, 한글은 Galmuri11 폴백
+- 단일 HTML 빌드(원작 설계), GitHub Pages 배포
 
-Open `index.html`. It works from `file://` with no server, no build step and no network.
+## 라이선스와 크레딧
 
-## Build it
-
-```bash
-python3 tools/build.py
-```
-
-This joins `src/*.js` into `index.html` and inlines three.js from `vendor/`.
-
-## Layout
-
-| Path | Contents |
-| --- | --- |
-| `index.html` | The built game |
-| `src/00-util.js` | Math, random numbers, noise |
-| `src/10-gfx.js` | Procedural textures, the lit material, the geometry builder |
-| `src/20-post.js` | Renderer and post-processing |
-| `src/29-biome.js` | The five lands: palettes, light, weather and water settings |
-| `src/30-layout.js`, `31-terrain.js`, `32-props.js`, `33-flora.js` | Road, stream and pad layout, terrain, scenery, plants and props of each land |
-| `src/40-fx.js`, `41-weather.js` | Lights, particles, lightning, decals, snow, ash, dust and fireflies |
-| `src/50-rig.js`, `51-bestiary.js` | Characters built from instanced parts, debris, the models of the later monsters |
-| `src/60-towers.js`, `61-monsters.js`, `62-game.js` | Towers, monsters and the crowd, waves and the AI commander |
-| `src/70-pixelfont.js`, `72-ui.js` | Pixel font, HUD, menus, input |
-| `src/80-audio.js` | Synthesized sound |
-| `src/90-main.js` | Camera and main loop |
-| `tools/` | Build script and test tools |
-
-## Development tools
-
-Both tools drive headless Chrome and need Node 22 or newer. Set `CHROME` if Chrome is not in the default macOS location, and `FFMPEG` if `ffmpeg` is not on your path.
-
-```bash
-node tools/cdp.js "seed=4&ff=30" wait:2000 shot:battle eval:"__cw.G.lives"
-```
-
-`cdp.js` runs the game in real time and accepts `wait`, `shot`, `eval`, `click`, `move` and `key` steps. Screenshots go to `tools/shots/`. With `MOBILE=1` (and `DPR=3` for a phone's pixel density) it emulates a touch screen of the given size and also accepts `tap`, `drag`, `pinch`, `rotate` and `safe` steps:
-
-```bash
-MOBILE=1 DPR=3 node tools/cdp.js "seed=4" 390,844 wait:2000 tap:195,500 shot:phone rotate:844,390 shot:phone-wide
-```
-
-```bash
-node tools/record.js scan 4 200
-node tools/record.js capture 4 5130-5490,9870-10230 out.mp4
-```
-
-`record.js` steps the game at a fixed 1/60 s, so a seed always replays the same way. `scan` logs what happens when, `stills` saves frames, and `capture` writes a video of the given frame ranges with the game's own audio.
-
-URL flags, for example `index.html#seed=4&fps=1`:
-
-| Flag | Effect |
-| --- | --- |
-| `seed=N` | Fix the battlefield and the run (starts in Ashen Pass) |
-| `biome=NAME` | Start in `ashen`, `frost`, `fen`, `ember` or `dunes` |
-| `level=N`, `k=N` | Start at a later battlefield or wave |
-| `ff=S` | Fast-forward S seconds before the first frame |
-| `fps=1` | Show frame rate and draw calls |
-| `nodof=1` | Turn off the tilt-shift blur |
-| `noscale=1` | Turn off automatic resolution scaling |
-| `noopt=1` | Refresh every shadow map every frame and blur every pixel, for comparing speed |
-| `manual=1` | Do not start the loop (used by `record.js`) |
-
-## License
-
-[MIT](LICENSE). The build includes [three.js](https://threejs.org) r170, also MIT ([notice](vendor/LICENSE-three.txt)).
+- 원작: **kevintngo** — [MIT License](LICENSE). 이 한국어판도 같은 MIT 라이선스를 따릅니다.
+- three.js: MIT (`vendor/LICENSE-three.txt`)
+- 한글 폰트 Galmuri11: SIL Open Font License 1.1
+- 이 저장소는 원작자의 허가를 받아 제작된 공식 번역이 아닌, MIT 라이선스에 기반한 비공식 한국어 포크입니다. 원작자 표시는 위와 같이 유지됩니다.
